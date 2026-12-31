@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Backend is the user's existing Supabase project "Aria", shared with the Telegram bot. Never enable Lovable Cloud or create a replacement database: one database, one history.
+- Schema changes in Aria are additive only; never drop, rename or rewrite the bot's tables, data or functions.
+- Every write from the web or phone app also writes an `audit_events` row with its `source`.
+- `expo/` is the Android APK; `electron/` is a shell that loads the published site. Both are built by `.github/workflows/release.yml` and update from GitHub Releases.

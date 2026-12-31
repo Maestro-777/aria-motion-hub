@@ -1,0 +1,65 @@
+[
+  {
+    "capability": "code: web dashboard (TanStack Start)",
+    "source": "github:Maestro-777/obsidian-motion-ui",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none (build OK, tests and typecheck pass); still shows the source sample data"
+  },
+  {
+    "capability": "code: Expo phone app",
+    "source": "github:Maestro-777/obsidian-motion-ui expo/",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none (build OK, tests and typecheck pass); still shows the source sample data"
+  },
+  {
+    "capability": "release pipeline: APK + EXE via GitHub Releases",
+    "source": ".github/workflows/release.yml, electron/",
+    "outcome": "preserve",
+    "status": "migrated, not run",
+    "next_action": "user connects GitHub for this project and runs the Release workflow; EXE needs the published site address"
+  },
+  {
+    "capability": "database: Supabase project Aria (shared with the bot)",
+    "source": "external Supabase hsgujtkzrxlzcgsfkbks",
+    "outcome": "preserve (user rule: one database, additive changes only)",
+    "status": "blocked",
+    "next_action": "user connects the Aria Supabase project to this Lovable project"
+  },
+  {
+    "capability": "auth: Telegram /dashboard link with 24h token",
+    "source": "not in source code",
+    "outcome": "build",
+    "status": "pending",
+    "next_action": "needs Aria database access"
+  },
+  {
+    "capability": "records: real Aria data on all screens",
+    "source": "source ships sample data only",
+    "outcome": "build",
+    "status": "pending",
+    "next_action": "needs Aria database access"
+  },
+  {
+    "capability": "external provider: aria-telegram bot /dashboard URL",
+    "source": "not in repository",
+    "outcome": "preserve, change one URL",
+    "status": "blocked",
+    "next_action": "needs bot source access and the published site address"
+  },
+  {
+    "capability": "secrets",
+    "source": ".env excluded from import",
+    "outcome": "not copied",
+    "status": "done",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "-",
+    "status": "partial",
+    "next_action": "sign-in, data and actions cannot be checked before the Aria database is connected"
+  }
+]

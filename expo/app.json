@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Aria Motion Hub",
+    "name": "ARIA",
     "slug": "pb24f5504a0984f869e6dcb6f567f7f41",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "pb24f5504a0984f869e6dcb6f567f7f41",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -28,6 +32,7 @@
     ],
     "android": {
       "package": "app.ariamotionhub.bfgjxx"
-    }
+    },
+    "backgroundColor": "#0b0c0e"
   }
 }
