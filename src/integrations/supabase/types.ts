@@ -455,6 +455,34 @@ export type Database = {
         }
         Relationships: []
       }
+      dashboard_links: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          last_used_at: string | null
+          token_hash: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          last_used_at?: string | null
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          last_used_at?: string | null
+          token_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       financial_accounts: {
         Row: {
           account_type: string
@@ -856,6 +884,20 @@ export type Database = {
       }
     }
     Functions: {
+      aria_app_resolve_pending: {
+        Args: { p_approve: boolean; p_id: string; p_source: string }
+        Returns: Json
+      }
+      aria_app_write: {
+        Args: {
+          p_data?: Json
+          p_id?: string
+          p_op: string
+          p_source: string
+          p_table: string
+        }
+        Returns: Json
+      }
       claim_calendar_event_delivery: {
         Args: {
           p_event_id: string
@@ -873,6 +915,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      create_dashboard_link: { Args: { p_user_id: string }; Returns: string }
       finish_reminder_delivery: {
         Args: {
           p_next_due_at?: string
