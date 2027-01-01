@@ -14,6 +14,7 @@ import { Route as AgentRouteImport } from './routes/agent'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/money': typeof MoneyRoute
   '/notes': typeof NotesRoute
   '/plan': typeof PlanRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/money': typeof MoneyRoute
   '/notes': typeof NotesRoute
   '/plan': typeof PlanRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/money': typeof MoneyRoute
   '/notes': typeof NotesRoute
   '/plan': typeof PlanRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agent' | '/money' | '/notes' | '/plan'
+  fullPaths:
+    '/' | '/agent' | '/money' | '/notes' | '/plan' | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agent' | '/money' | '/notes' | '/plan'
-  id: '__root__' | '/' | '/agent' | '/money' | '/notes' | '/plan'
+  to: '/' | '/agent' | '/money' | '/notes' | '/plan' | '/api/public/version'
+  id:
+    | '__root__'
+    | '/'
+    | '/agent'
+    | '/money'
+    | '/notes'
+    | '/plan'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   MoneyRoute: typeof MoneyRoute
   NotesRoute: typeof NotesRoute
   PlanRoute: typeof PlanRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoneyRoute: MoneyRoute,
   NotesRoute: NotesRoute,
   PlanRoute: PlanRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
